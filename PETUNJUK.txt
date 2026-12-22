@@ -1,0 +1,19 @@
+PAKET IMPLEMENTASI DASHBOARD ADMIN SIPAS
+
+Isi paket:
+- resources/views/layouts/app.blade.php
+- resources/views/dashboard.blade.php
+
+Cara memasang:
+1. Buka folder proyek Laravel: C:\projek\iuran-sampah
+2. Salin folder resources dari paket ini ke folder proyek.
+3. Ketika Windows bertanya apakah ingin menggabungkan folder, pilih Yes/Replace untuk dua file di atas.
+4. Jangan menimpa routes/web.php, public/css/app.css, controller, migration, atau file lain.
+5. Pastikan route dashboard Admin mengembalikan view('dashboard') dan route Data Warga admin.warga.index sudah terdaftar.
+6. Login sebagai Admin dan buka http://127.0.0.1:8081/admin/dashboard
+
+Catatan:
+- Tampilan memakai Tailwind CDN, Google Fonts, dan Material Symbols seperti desain Stitch. Koneksi internet dibutuhkan untuk memuat aset tersebut.
+- Angka, nama warga, periode, dan jadwal di dashboard merupakan data contoh dari mockup, belum terhubung ke database.
+- Link Data Warga dan Logout sudah diarahkan ke route Laravel. Menu lain masih placeholder sampai halamannya dibuat.
+- Login dan database tidak diubah oleh paket ini.

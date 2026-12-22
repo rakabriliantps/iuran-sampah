@@ -1,0 +1,443 @@
+/* ==========================
+   HALAMAN LOGIN SIPAS
+========================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: #f1f6f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    background: #198754;
+    color: white;
+    font-size: 35px;
+}
+
+.auth-brand h1 {
+    color: #116b42;
+    font-size: 29px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.auth-brand p {
+    color: #829087;
+    font-size: 11px;
+}
+
+.auth-card {
+    background: white;
+    padding: 35px;
+    border-radius: 17px;
+    border: 1px solid #e9eee9;
+    box-shadow: 0 15px 45px rgba(30, 80, 45, 0.07);
+}
+
+.auth-heading {
+    margin-bottom: 28px;
+}
+
+.auth-heading span {
+    font-size: 10px;
+    font-weight: bold;
+    color: #198754;
+    letter-spacing: 1.5px;
+}
+
+.auth-heading h2 {
+    font-size: 23px;
+    margin: 9px 0;
+    color: #243329;
+}
+
+.auth-heading p {
+    font-size: 12px;
+    color: #829087;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe8e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.form-group input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.08);
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #718078;
+    margin-bottom: 22px;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #198754;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #116b42;
+}
+
+.auth-error,
+.auth-success {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.auth-error {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.auth-success {
+    background: #e8f5ed;
+    color: #116b42;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #95a197;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
+
+/* DATA WARGA */
+
+.primary-button,
+.reset-button,
+.edit-button,
+.delete-button {
+    display: inline-block;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.primary-button {
+    background: #198754;
+    color: white;
+}
+
+.reset-button {
+    background: #edf2ed;
+    color: #526258;
+}
+
+.edit-button {
+    background: #e8f1fc;
+    color: #3272b7;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #c0392b;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #e0e8e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-form input:focus {
+    border-color: #198754;
+}
+
+.alert-success,
+.alert-error {
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.alert-success {
+    background: #e8f5ed;
+    color: #116b42;
+}
+
+.alert-error {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.empty-data {
+    padding: 35px;
+    text-align: center;
+    color: #829087;
+}
+
+.pagination-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #829087;
+    font-size: 11px;
+}
+
+.pagination-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.pagination-actions a {
+    color: #198754;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        flex-basis: 100%;
+    }
+
+    .pagination-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================
+   FORM DATA WARGA
+========================= */
+
+.form-panel {
+    margin-bottom: 25px;
+}
+
+.form-section-title {
+    font-size: 13px;
+    color: #198754;
+    margin: 25px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e9eee9;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: 11px;
+    color: #435247;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dfe8e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    background: white;
+    color: #243329;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.08);
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field small {
+    color: #829087;
+    font-size: 10px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #e9eee9;
+    padding-top: 20px;
+    margin-top: 28px;
+}
+
+.form-actions button {
+    font-family: inherit;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input,
+.form-group input {
+    box-sizing: border-box;
+}
+
+.password-wrapper input {
+    height: 47px;
+    line-height: 21px;
+    padding-right: 52px !important;
+}
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #718078;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.password-toggle svg {
+    display: block;
+}
+
+.login-button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.login-loading:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+}
+
+.login-loading:not([hidden])::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

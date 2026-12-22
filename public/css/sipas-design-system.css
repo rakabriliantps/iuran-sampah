@@ -1,0 +1,426 @@
+/* SIPAS Design System - modern minimalist green */
+:root {
+    --sipas-primary: #003629;
+    --sipas-primary-hover: #1b4d3e;
+    --sipas-secondary: #3a6753;
+    --sipas-primary-soft: #bceed4;
+    --sipas-success: #166534;
+    --sipas-success-soft: #ecfdf3;
+    --sipas-error: #ba1a1a;
+    --sipas-error-soft: #fff1f2;
+    --sipas-warning: #9a3412;
+    --sipas-warning-soft: #fff7ed;
+    --sipas-info: #1d4ed8;
+    --sipas-info-soft: #eff6ff;
+    --sipas-text: #151d1a;
+    --sipas-text-muted: #64716a;
+    --sipas-border: #dfe8e1;
+    --sipas-background: #f2fcf5;
+    --sipas-surface: #ffffff;
+    --sipas-surface-muted: #f4f8f5;
+    --sipas-radius-sm: 8px;
+    --sipas-radius-md: 12px;
+    --sipas-radius-lg: 18px;
+    --sipas-shadow-sm: 0 4px 18px rgba(38, 53, 45, 0.06);
+    --sipas-shadow-md: 0 12px 35px rgba(38, 53, 45, 0.1);
+}
+
+.sipas-font {
+    font-family:
+        "Plus Jakarta Sans",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.sipas-card {
+    background: var(--sipas-surface);
+    border: 1px solid var(--sipas-border);
+    border-radius: var(--sipas-radius-lg);
+    box-shadow: var(--sipas-shadow-sm);
+}
+
+.sipas-card-muted {
+    background: var(--sipas-surface-muted);
+    border: 1px solid var(--sipas-border);
+    border-radius: var(--sipas-radius-md);
+}
+
+.sipas-btn {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--sipas-radius-md);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease;
+    cursor: pointer;
+}
+
+.sipas-btn-primary {
+    background: var(--sipas-primary);
+    color: #ffffff;
+}
+
+.sipas-btn-primary:hover {
+    background: var(--sipas-primary-hover);
+}
+
+.sipas-btn-secondary {
+    background: var(--sipas-surface);
+    border-color: var(--sipas-border);
+    color: var(--sipas-primary);
+}
+
+.sipas-btn-secondary:hover {
+    background: var(--sipas-surface-muted);
+}
+
+.sipas-btn-danger {
+    background: var(--sipas-error-soft);
+    color: var(--sipas-error);
+}
+
+.sipas-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.sipas-input {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid var(--sipas-border);
+    border-radius: var(--sipas-radius-md);
+    background: var(--sipas-surface);
+    color: var(--sipas-text);
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.sipas-input:focus {
+    border-color: var(--sipas-secondary);
+    box-shadow: 0 0 0 3px rgba(58, 103, 83, 0.1);
+}
+
+.sipas-input.is-invalid {
+    border-color: var(--sipas-error);
+}
+
+.sipas-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #435247;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sipas-help {
+    margin-top: 5px;
+    color: var(--sipas-text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sipas-error-text {
+    margin-top: 5px;
+    color: var(--sipas-error);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sipas-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sipas-badge-success {
+    background: var(--sipas-primary-soft);
+    color: var(--sipas-primary);
+}
+
+.sipas-badge-warning {
+    background: var(--sipas-warning-soft);
+    color: var(--sipas-warning);
+}
+
+.sipas-badge-error {
+    background: var(--sipas-error-soft);
+    color: var(--sipas-error);
+}
+
+.sipas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sipas-table th {
+    background: var(--sipas-surface-muted);
+    color: var(--sipas-text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sipas-table th,
+.sipas-table td {
+    border-bottom: 1px solid #edf1ed;
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.sipas-table tbody tr:hover {
+    background: #fafcfa;
+}
+
+.sipas-empty {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--sipas-text-muted);
+}
+
+.sipas-empty-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 12px;
+    place-items: center;
+    border-radius: 14px;
+    background: #edf4ef;
+    color: var(--sipas-secondary);
+}
+
+.sipas-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e8eee9;
+}
+
+.sipas-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.68),
+        transparent
+    );
+    animation: sipas-shimmer 1.35s infinite;
+}
+
+.sipas-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: sipas-spin 0.7s linear infinite;
+}
+
+@keyframes sipas-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes sipas-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .sipas-table th,
+    .sipas-table td {
+        padding: 12px 10px;
+    }
+
+    .sipas-btn {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sipas-skeleton::after,
+    .sipas-spinner {
+        animation: none;
+    }
+
+    .payment-method-card {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+/* =========================================================
+   SIPAS icon system
+   Material Symbols is used consistently. These rules ensure
+   ligatures and sizing stay stable even when Tailwind is used.
+   ========================================================= */
+.material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    font-family: "Material Symbols Outlined", sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+.payment-method-option {
+    position: relative;
+}
+.payment-method-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.payment-method-card {
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--sipas-border);
+    border-radius: var(--sipas-radius-md);
+    background: var(--sipas-surface);
+    padding: 12px;
+    cursor: pointer;
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+    align-items: center;
+}
+.payment-method-card:hover {
+    border-color: var(--sipas-secondary);
+    background: #f8fcf9;
+    transform: translateY(-1px);
+}
+.payment-method-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 11px;
+    background: #edf4ef;
+    color: var(--sipas-secondary);
+    isolation: isolate;
+}
+.payment-method-icon .material-symbols-outlined {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+}
+.payment-method-card strong,
+.payment-method-card small {
+    display: block;
+}
+.payment-method-card strong {
+    color: var(--sipas-primary);
+    font-size: 13px;
+}
+.payment-method-card small {
+    margin-top: 3px;
+    color: var(--sipas-text-muted);
+    font-size: 10px;
+}
+.payment-method-option input:checked + .payment-method-card {
+    border: 2px solid var(--sipas-secondary);
+    background: #f1faf5;
+    box-shadow: 0 8px 22px rgba(58, 103, 83, 0.1);
+}
+.payment-method-option
+    input:checked
+    + .payment-method-card
+    .payment-method-icon {
+    background: var(--sipas-primary-soft);
+    color: var(--sipas-primary);
+}
+.payment-method-option input:focus-visible + .payment-method-card {
+    outline: 3px solid rgba(58, 103, 83, 0.18);
+    outline-offset: 2px;
+}
+
+.warga-password-wrapper {
+    position: relative;
+}
+.warga-password-wrapper input {
+    padding-right: 48px !important;
+}
+.warga-password-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 38px;
+    height: 38px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #64716a;
+    cursor: pointer;
+}
+.warga-password-toggle:hover,
+.warga-password-toggle:focus-visible {
+    background: #edf4ef;
+    color: var(--sipas-primary);
+    outline: none;
+}
+
+@media (max-width: 640px) {
+    #metode-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .payment-method-card {
+        min-height: 68px;
+    }
+}
