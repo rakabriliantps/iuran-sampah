@@ -33,8 +33,8 @@ class IuranController extends Controller
             $search = trim($request->input('search'));
 
             $query->where(function ($q) use ($search) {
-                $q->where('nama_iuran', 'like', "%{$search}%")
-                    ->orWhere('cakupan', 'like', "%{$search}%");
+                $q->whereLike('nama_iuran', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('cakupan', "%{$search}%", caseSensitive: false);
             });
         }
 

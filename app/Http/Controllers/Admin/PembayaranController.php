@@ -106,11 +106,11 @@ public function bukti(Pembayaran $pembayaran)
             $search = trim($request->search);
 
             $query->where(function ($q) use ($search) {
-                $q->where('kode_transaksi', 'like', "%{$search}%")
+                $q->whereLike('kode_transaksi', "%{$search}%", caseSensitive: false)
                     ->orWhereHas('tagihan', function ($tagihan) use ($search) {
-                        $tagihan->where('nomor_tagihan', 'like', "%{$search}%")
+                        $tagihan->whereLike('nomor_tagihan', "%{$search}%", caseSensitive: false)
                             ->orWhereHas('warga', function ($warga) use ($search) {
-                                $warga->where('nama', 'like', "%{$search}%");
+                                $warga->whereLike('nama', "%{$search}%", caseSensitive: false);
                             });
                     });
             });

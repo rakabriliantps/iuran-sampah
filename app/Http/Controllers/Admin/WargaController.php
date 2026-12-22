@@ -32,9 +32,9 @@ class WargaController extends Controller
             $search = trim($request->input('search'));
 
             $query->where(function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%")
-                    ->orWhere('kode_warga', 'like', "%{$search}%")
-                    ->orWhere('nik', 'like', "%{$search}%");
+                $q->whereLike('nama', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('kode_warga', "%{$search}%", caseSensitive: false)
+                    ->orWhereLike('nik', "%{$search}%", caseSensitive: false);
             });
         }
 

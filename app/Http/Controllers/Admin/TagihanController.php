@@ -30,10 +30,10 @@ class TagihanController extends Controller
         if ($request->filled('search')) {
             $search = trim((string) $request->search);
             $query->where(function ($q) use ($search) {
-                $q->where('nomor_tagihan', 'like', "%{$search}%")
+                $q->whereLike('nomor_tagihan', "%{$search}%", caseSensitive: false)
                     ->orWhereHas('warga', function ($warga) use ($search) {
-                        $warga->where('nama', 'like', "%{$search}%")
-                            ->orWhere('kode_warga', 'like', "%{$search}%");
+                        $warga->whereLike('nama', "%{$search}%", caseSensitive: false)
+                            ->orWhereLike('kode_warga', "%{$search}%", caseSensitive: false);
                     });
             });
         }
