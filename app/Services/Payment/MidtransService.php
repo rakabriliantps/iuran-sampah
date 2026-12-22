@@ -144,7 +144,11 @@ class MidtransService
                 ->withBasicAuth($this->serverKey(), '')
                 ->timeout($timeout)
                 ->post($this->snapApiUrl(), $payload);
-        } catch (ConnectionException) {
+        } catch (ConnectionException $exception) {
+            Log::warning('Koneksi ke Midtrans Snap API gagal.', [
+                'error' => $exception->getMessage(),
+                'is_production' => $this->isProduction(),
+            ]);
             throw new RuntimeException('Layanan Midtrans tidak dapat dijangkau atau waktu tunggu habis.');
         }
 
@@ -203,7 +207,11 @@ class MidtransService
                 ->withBasicAuth($this->serverKey(), '')
                 ->timeout($timeout)
                 ->get($this->coreApiBaseUrl() . '/' . rawurlencode($orderId) . '/status');
-        } catch (ConnectionException) {
+        } catch (ConnectionException $exception) {
+            Log::warning('Koneksi ke Midtrans Core API gagal.', [
+                'error' => $exception->getMessage(),
+                'is_production' => $this->isProduction(),
+            ]);
             throw new RuntimeException('Tidak dapat terhubung ke Midtrans untuk memeriksa status transaksi.');
         }
 

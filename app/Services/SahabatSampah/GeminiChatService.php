@@ -198,7 +198,11 @@ class GeminiChatService
                     ->withHeaders(['x-goog-api-key' => $apiKey])
                     ->timeout(min($requestTimeout, $remainingSeconds))
                     ->post($url, $payload);
-            } catch (ConnectionException) {
+            } catch (ConnectionException $exception) {
+                Log::warning('Koneksi ke Gemini API gagal.', [
+                    'model' => $model,
+                    'error' => $exception->getMessage(),
+                ]);
                 throw new RuntimeException('Layanan AI tidak dapat dijangkau atau waktu tunggu habis.');
             }
 
