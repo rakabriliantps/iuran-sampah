@@ -225,11 +225,12 @@
         {{-- INFORMASI ADMIN DAN LOGOUT --}}
         <div class="px-space-md flex flex-col gap-space-sm">
 
-            <div
-                class="mx-space-sm p-space-sm rounded-xl bg-surface-container-highest/60 flex items-center gap-space-sm">
+            <a href="{{ route('admin.profil.index') }}"
+                title="Buka Profil Admin"
+                class="mx-space-sm p-space-sm rounded-xl bg-surface-container-highest/60 hover:bg-surface-container-high transition-colors flex items-center gap-space-sm">
 
                 <div
-                    class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-label-sm font-bold">
+                    class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-label-sm font-bold shrink-0">
                     {{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}
                 </div>
 
@@ -242,7 +243,7 @@
                         Admin Lingkungan
                     </span>
                 </div>
-            </div>
+            </a>
 
             <form action="{{ route('logout') }}" class="px-space-sm" method="POST">
                 @csrf
@@ -284,17 +285,21 @@
 
                 <div class="flex items-center gap-space-xs">
 
-                    <button
-                        class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
-                        type="button">
+                    <a href="{{ route('admin.pembayaran.index', ['status' => 'menunggu_verifikasi']) }}"
+                        title="Pembayaran Menunggu Verifikasi"
+                        aria-label="Pembayaran Menunggu Verifikasi"
+                        class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
                         <span class="material-symbols-outlined text-[20px]">
                             notifications
                         </span>
-                    </button>
+                    </a>
 
                     <button
-                        class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
-                        type="button">
+                        type="button"
+                        onclick="document.getElementById('ai-chat-toggle')?.click()"
+                        title="Bantuan Sahabat Sampah"
+                        aria-label="Bantuan Sahabat Sampah"
+                        class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
                         <span class="material-symbols-outlined text-[20px]">
                             help_outline
                         </span>
@@ -302,11 +307,14 @@
 
                 </div>
 
-                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                <a href="{{ route('admin.profil.index') }}"
+                    title="Profil Admin"
+                    aria-label="Buka Profil Admin"
+                    class="w-9 h-9 rounded-full bg-primary hover:bg-primary-container text-on-primary flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <span class="material-symbols-outlined text-[18px]">
                         person
                     </span>
-                </div>
+                </a>
 
             </div>
         </header>

@@ -79,4 +79,20 @@ class ProfileSecurityTest extends TestCase
         $this->assertTrue(Hash::check('PasswordBaru123', $user->password));
         $this->assertSame('Warga Baru', $warga->nama);
     }
+
+    public function test_admin_header_and_sidebar_profile_links_point_to_admin_profil(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('aria-label="Buka Profil Admin"', false)
+            ->assertSee('href="' . route('admin.profil.index') . '"', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.profil.index'))
+            ->assertOk()
+            ->assertSee('Profil Admin | SIPAS', false);
+    }
 }
