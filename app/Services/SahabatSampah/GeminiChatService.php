@@ -3,6 +3,7 @@
 namespace App\Services\SahabatSampah;
 
 use App\Models\AiConversation;
+use App\Support\HttpClientSslOptions;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
@@ -194,7 +195,8 @@ class GeminiChatService
             $remainingSeconds = max(1, (int) ceil($deadline - microtime(true)));
 
             try {
-                $response = Http::acceptJson()
+                $response = Http::withOptions(HttpClientSslOptions::forExternalHttps())
+                    ->acceptJson()
                     ->withHeaders(['x-goog-api-key' => $apiKey])
                     ->timeout(min($requestTimeout, $remainingSeconds))
                     ->post($url, $payload);

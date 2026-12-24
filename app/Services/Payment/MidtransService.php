@@ -5,6 +5,7 @@ namespace App\Services\Payment;
 use App\Models\Pembayaran;
 use App\Models\Tagihan;
 use App\Models\Warga;
+use App\Support\HttpClientSslOptions;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -139,7 +140,8 @@ class MidtransService
         $timeout = max((int) config('services.midtrans.timeout', 30), 5);
 
         try {
-            $response = Http::acceptJson()
+            $response = Http::withOptions(HttpClientSslOptions::forExternalHttps())
+                ->acceptJson()
                 ->asJson()
                 ->withBasicAuth($this->serverKey(), '')
                 ->timeout($timeout)
@@ -203,7 +205,8 @@ class MidtransService
         $timeout = max((int) config('services.midtrans.timeout', 30), 5);
 
         try {
-            $response = Http::acceptJson()
+            $response = Http::withOptions(HttpClientSslOptions::forExternalHttps())
+                ->acceptJson()
                 ->withBasicAuth($this->serverKey(), '')
                 ->timeout($timeout)
                 ->get($this->coreApiBaseUrl() . '/' . rawurlencode($orderId) . '/status');

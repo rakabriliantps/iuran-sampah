@@ -78,7 +78,10 @@
                 const snapToken = @json($pembayaran->gateway_snap_token);
 
                 const openSnap = () => {
-                    if (typeof window.snap === 'undefined') return;
+                    if (typeof window.snap === 'undefined') {
+                        alert('Layanan popup Midtrans Snap belum termuat. Periksa koneksi internet Anda lalu muat ulang halaman.');
+                        return;
+                    }
                     window.snap.pay(snapToken, {
                         onSuccess: () => syncForm?.submit(),
                         onPending: () => syncForm?.submit(),
