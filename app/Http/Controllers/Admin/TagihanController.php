@@ -60,10 +60,16 @@ class TagihanController extends Controller
         $wargas = Warga::where('status', 'aktif')->orderBy('nama')->get();
         $iurans = Iuran::where('aktif', true)->orderBy('nama_iuran')->get();
 
+        $ringkasanStats = Tagihan::query()
+            ->selectRaw('COUNT(*) AS total')
+            ->selectRaw("SUM(CASE WHEN status = 'lunas' THEN 1 ELSE 0 END) AS lunas")
+            ->selectRaw("SUM(CASE WHEN status IN ('belum_bayar', 'menunggu_verifikasi', 'ditolak') THEN 1 ELSE 0 END) AS belum_bayar")
+            ->first();
+
         $ringkasan = [
-            'total' => Tagihan::count(),
-            'lunas' => Tagihan::where('status', 'lunas')->count(),
-            'belum_bayar' => Tagihan::whereIn('status', ['belum_bayar', 'menunggu_verifikasi', 'ditolak'])->count(),
+            'total' => (int) ($ringkasanStats->total ?? 0),
+            'lunas' => (int) ($ringkasanStats->lunas ?? 0),
+            'belum_bayar' => (int) ($ringkasanStats->belum_bayar ?? 0),
         ];
 
         return view('admin.tagihan.index', compact(

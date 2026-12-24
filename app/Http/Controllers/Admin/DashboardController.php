@@ -17,31 +17,26 @@ class DashboardController extends Controller
         abort_unless(auth()->check() && auth()->user()->role === 'admin', 403);
 
         $periodeSekarang = now()->startOfMonth();
+        $periodeAwal = $periodeSekarang->toDateString();
+        $periodeAkhir = $periodeSekarang->copy()->endOfMonth()->toDateString();
 
         $totalWargaAktif = Warga::where('status', 'aktif')->count();
 
-        $wargaSudahBayar = Tagihan::whereYear('periode', $periodeSekarang->year)
-            ->whereMonth('periode', $periodeSekarang->month)
-            ->where('status', 'lunas')
-            ->distinct('warga_id')
-            ->count('warga_id');
+        $tagihanStats = Tagihan::whereBetween('periode', [$periodeAwal, $periodeAkhir])
+            ->selectRaw("COUNT(DISTINCT CASE WHEN status = 'lunas' THEN warga_id END) AS warga_sudah_bayar")
+            ->selectRaw("COUNT(DISTINCT CASE WHEN status IN ('belum_bayar', 'menunggu_verifikasi', 'ditolak') THEN warga_id END) AS warga_belum_bayar")
+            ->selectRaw('COALESCE(SUM(nominal), 0) AS target_tagihan')
+            ->first();
 
-        $wargaBelumBayar = Tagihan::whereYear('periode', $periodeSekarang->year)
-            ->whereMonth('periode', $periodeSekarang->month)
-            ->whereIn('status', ['belum_bayar', 'menunggu_verifikasi', 'ditolak'])
-            ->distinct('warga_id')
-            ->count('warga_id');
+        $wargaSudahBayar = (int) ($tagihanStats->warga_sudah_bayar ?? 0);
+        $wargaBelumBayar = (int) ($tagihanStats->warga_belum_bayar ?? 0);
+        $targetTagihan = (int) ($tagihanStats->target_tagihan ?? 0);
 
         $totalPendapatan = (int) DB::table('pembayarans')
             ->join('tagihans', 'pembayarans.tagihan_id', '=', 'tagihans.id')
             ->where('pembayarans.status', 'terverifikasi')
-            ->whereYear('tagihans.periode', $periodeSekarang->year)
-            ->whereMonth('tagihans.periode', $periodeSekarang->month)
+            ->whereBetween('tagihans.periode', [$periodeAwal, $periodeAkhir])
             ->sum('pembayarans.jumlah_bayar');
-
-        $targetTagihan = (int) Tagihan::whereYear('periode', $periodeSekarang->year)
-            ->whereMonth('periode', $periodeSekarang->month)
-            ->sum('nominal');
 
         $persentaseLunas = $totalWargaAktif > 0
             ? round(($wargaSudahBayar / $totalWargaAktif) * 100, 1)
@@ -56,18 +51,13 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        $today = now()->toDateString();
         $iuranTerdekat = Iuran::where('aktif', true)
             ->whereNotNull('tanggal_jatuh_tempo')
-            ->whereDate('tanggal_jatuh_tempo', '>=', now()->toDateString())
-            ->orderBy('tanggal_jatuh_tempo')
+            ->orderByRaw('CASE WHEN tanggal_jatuh_tempo >= ? THEN 0 ELSE 1 END', [$today])
+            ->orderByRaw('CASE WHEN tanggal_jatuh_tempo >= ? THEN tanggal_jatuh_tempo END ASC', [$today])
+            ->orderByDesc('tanggal_jatuh_tempo')
             ->first();
-
-        if (!$iuranTerdekat) {
-            $iuranTerdekat = Iuran::where('aktif', true)
-                ->whereNotNull('tanggal_jatuh_tempo')
-                ->orderByDesc('tanggal_jatuh_tempo')
-                ->first();
-        }
 
         $sisaHariJatuhTempo = null;
         if ($iuranTerdekat?->tanggal_jatuh_tempo) {

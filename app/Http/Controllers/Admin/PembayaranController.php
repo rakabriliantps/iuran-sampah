@@ -127,23 +127,18 @@ public function bukti(Pembayaran $pembayaran)
 
         $pembayarans = $query->paginate(10)->withQueryString();
 
-        // Ringkasan pembayaran.
-        $totalPembayaran = Pembayaran::count();
+        // Ringkasan pembayaran (1 query agregat agar lebih ringan).
+        $pembayaranStats = Pembayaran::query()
+            ->selectRaw('COUNT(*) AS total_pembayaran')
+            ->selectRaw("SUM(CASE WHEN status = 'menunggu_verifikasi' THEN 1 ELSE 0 END) AS menunggu_verifikasi")
+            ->selectRaw("SUM(CASE WHEN status = 'terverifikasi' THEN 1 ELSE 0 END) AS terverifikasi")
+            ->selectRaw("SUM(CASE WHEN status = 'ditolak' THEN 1 ELSE 0 END) AS ditolak")
+            ->first();
 
-        $menungguVerifikasi = Pembayaran::where(
-            'status',
-            'menunggu_verifikasi'
-        )->count();
-
-        $terverifikasi = Pembayaran::where(
-            'status',
-            'terverifikasi'
-        )->count();
-
-        $ditolak = Pembayaran::where(
-            'status',
-            'ditolak'
-        )->count();
+        $totalPembayaran = (int) ($pembayaranStats->total_pembayaran ?? 0);
+        $menungguVerifikasi = (int) ($pembayaranStats->menunggu_verifikasi ?? 0);
+        $terverifikasi = (int) ($pembayaranStats->terverifikasi ?? 0);
+        $ditolak = (int) ($pembayaranStats->ditolak ?? 0);
 
         $midtrans = app(MidtransService::class);
         $midtransIssue = $midtrans->isConfigured() ? $midtrans->configurationIssue() : null;
