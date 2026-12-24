@@ -372,4 +372,25 @@ class WargaPembayaranTest extends TestCase
             ->assertSee('Sahabat Sampah', false)
             ->assertDontSee('QRIS', false);
     }
+
+    public function test_warga_payment_owner_check_handles_stringified_warga_id(): void
+    {
+        [$user, $warga, $tagihan] = $this->makeTagihan('WG-CAST-403');
+        [$otherUser] = $this->makeTagihan('WG-CAST-OTHER');
+
+        // Simulate a PDO driver returning bigint foreign keys as string.
+        $tagihan->setRawAttributes(array_merge($tagihan->getAttributes(), [
+            'warga_id' => (string) $warga->id,
+        ]), true);
+
+        $this->assertSame((int) $warga->id, $tagihan->warga_id);
+
+        $this->actingAs($user)
+            ->get(route('warga.pembayaran.create', $tagihan))
+            ->assertOk();
+
+        $this->actingAs($otherUser)
+            ->get(route('warga.pembayaran.create', $tagihan))
+            ->assertForbidden();
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Warga;
 use App\Http\Controllers\Controller;
 use App\Models\Pembayaran;
 use App\Models\Tagihan;
+use App\Models\Warga;
 use App\Services\Payment\MidtransService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,11 +27,17 @@ class PembayaranController extends Controller
         return $warga;
     }
 
+    private function ensureTagihanOwner(?Tagihan $tagihan, Warga $warga): void
+    {
+        // Cast both IDs to int so 32-bit/stringified PDO drivers (e.g. WASM phpix) still match cleanly.
+        abort_unless($tagihan && (int) $tagihan->warga_id === (int) $warga->id, 403);
+    }
+
     public function create(Tagihan $tagihan): View
     {
         $warga = $this->warga();
 
-        abort_unless($tagihan->warga_id === $warga->id, 403);
+        $this->ensureTagihanOwner($tagihan, $warga);
         abort_if($tagihan->status === 'lunas', 404, 'Tagihan sudah lunas.');
 
         $menunggu = Pembayaran::where('tagihan_id', $tagihan->id)
@@ -48,7 +55,7 @@ class PembayaranController extends Controller
     {
         $warga = $this->warga();
 
-        abort_unless($tagihan->warga_id === $warga->id, 403);
+        $this->ensureTagihanOwner($tagihan, $warga);
 
         $validated = $request->validate([
             'jumlah_bayar' => ['required', 'integer', 'min:1'],
@@ -156,7 +163,7 @@ class PembayaranController extends Controller
         $warga = $this->warga();
         $pembayaran->load(['tagihan.iuran']);
 
-        abort_unless($pembayaran->tagihan && $pembayaran->tagihan->warga_id === $warga->id, 403);
+        $this->ensureTagihanOwner($pembayaran->tagihan, $warga);
         abort_unless($pembayaran->isMidtrans(), 404);
 
         return view('warga.pembayaran.show', [
@@ -171,7 +178,7 @@ class PembayaranController extends Controller
         $warga = $this->warga();
         $pembayaran->load('tagihan');
 
-        abort_unless($pembayaran->tagihan && $pembayaran->tagihan->warga_id === $warga->id, 403);
+        $this->ensureTagihanOwner($pembayaran->tagihan, $warga);
         abort_unless($pembayaran->isMidtrans(), 404);
 
         try {

@@ -22,6 +22,8 @@ class Tagihan extends Model
     protected function casts(): array
     {
         return [
+            'warga_id' => 'integer',
+            'iuran_id' => 'integer',
             'periode' => 'date',
             'nominal' => 'integer',
             'tanggal_jatuh_tempo' => 'date',
